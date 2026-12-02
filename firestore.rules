@@ -1,0 +1,17 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Open on purpose: one test record that anyone can read.
+    match /public_notes/{note} {
+      allow read: if true;
+    }
+
+    // Open on purpose, and empty.
+    match /open_empty/{doc} {
+      allow read: if true;
+    }
+
+    // Everything else, private_notes included, is denied by default.
+  }
+}
